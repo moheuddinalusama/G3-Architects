@@ -68,7 +68,7 @@ margin-right: 30px;
 .nav-link{
   text-decoration: none;
   font-weight: 500;
-  color: dar;
+  color: #424242;
 }
 
 .navbar, .banner{
@@ -91,13 +91,14 @@ margin-right: 30px;
 /* tem and feature related styles */
 .teams{
 align-items: center;
-width: 1318px;
+max-width: 100%;
 
 }
 .team-img-container{
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
+  /* width: 100%; */
 }
 
 .our-feafures{
@@ -111,7 +112,8 @@ max-width:537px ;
 /* some facts related styls */
 .facts-container{
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, 240px);
+ 
 
 }
 .fact-card{
@@ -139,19 +141,44 @@ text-align: center;
   max-width: 540px;
 }
 
+
+
+
+/* sponsors related style */
+
+.sponsors-info{
+max-width:540px ;
+margin:50px auto ;
+text-align: center;
+}
+.sponsor-companies{
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  align-items: center;
+  filter: grayscale(100%);
+}
+
+
+
 /* responsivemedia query */
+
 @media screen and (max-width:576px) {
-  .navbar,.nav-link,.teams{
+  .navbar,.nav-link , .teams{
     flex-direction: column;
   }
-  .team-img-container{
+  .team-img-container,
+.sponsor-companies,
+  .facts-container{
     grid-template-columns: repeat(1,1fr);
   }
-
+.facts-container,  .sponsor-companies{
+justify-items: center;
+  gap: 30px;
+  
+}
 }
 
 /* medium size device */
-
 @media screen and (min-width:576px) and (max-width:992px) {
   .teams{
     flex-direction: column;
@@ -161,5 +188,10 @@ text-align: center;
   }
   .our-feafures{
     margin-left: 50px;
+  }
+  .facts-container, .sponsor-companies{
+    grid-template-columns: repeat(2,1fr);
+    gap: 50px;
+    justify-items: center;
   }
 }
